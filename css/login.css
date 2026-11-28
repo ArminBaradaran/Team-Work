@@ -1,0 +1,264 @@
+/* login.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0c10;
+  background-image: radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.08) 0%, transparent 25%),
+                    radial-gradient(circle at 80% 70%, rgba(180, 0, 255, 0.08) 0%, transparent 30%);
+  padding: 1rem;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  animation: fadeSlide 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.login-card {
+  position: relative;
+  background: rgba(18, 22, 30, 0.75);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-radius: 2.5rem;
+  padding: 2.5rem 2rem 2rem;
+  border: 1px solid rgba(0, 255, 255, 0.15);
+  box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.8),
+              0 0 0 1px rgba(0, 255, 255, 0.1) inset,
+              0 0 30px rgba(0, 255, 255, 0.1);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, border-color 0.3s;
+}
+
+.login-card:hover {
+  border-color: rgba(0, 255, 255, 0.3);
+  box-shadow: 0 30px 50px -15px #000,
+              0 0 0 1px rgba(0, 255, 255, 0.2) inset,
+              0 0 45px rgba(0, 255, 255, 0.2);
+}
+
+.glow-effect {
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle at 30% 40%, rgba(0, 255, 255, 0.15), transparent 60%),
+              radial-gradient(circle at 70% 60%, rgba(180, 0, 255, 0.15), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.6;
+}
+
+.login-card > *:not(.glow-effect) {
+  position: relative;
+  z-index: 2;
+}
+
+h2 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff, #a0e9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.subtitle {
+  color: rgba(200, 220, 255, 0.7);
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(180, 220, 255, 0.8);
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: rgba(8, 12, 18, 0.8);
+  border: 1.5px solid rgba(100, 200, 255, 0.2);
+  border-radius: 1.5rem;
+  font-size: 1rem;
+  color: #eef5ff;
+  outline: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+input::placeholder {
+  color: rgba(140, 180, 220, 0.4);
+  font-weight: 300;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  border-color: #00e0ff;
+  background: rgba(10, 20, 30, 0.9);
+  box-shadow: 0 0 0 3px rgba(0, 224, 255, 0.15), 0 8px 20px -8px rgba(0, 224, 255, 0.3);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #eef5ff;
+  -webkit-box-shadow: 0 0 0 1000px #0a121c inset;
+  transition: background-color 5000s ease-in-out 0s;
+  border-color: #00e0ff;
+}
+
+button {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 0.75rem;
+  border: none;
+  border-radius: 2rem;
+  background: linear-gradient(135deg, #00c8ff, #0066ff);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.3s, filter 0.2s;
+  box-shadow: 0 12px 25px -8px #0066ff80, 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: scale(1.01);
+  filter: brightness(1.1);
+  box-shadow: 0 16px 30px -8px #00a6ffb0, 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.7;
+  transform: scale(0.99);
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+.btn-loader {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: none;
+  animation: spin 0.8s linear infinite;
+}
+
+button.loading .btn-text {
+  opacity: 0;
+  width: 0;
+}
+
+button.loading .btn-loader {
+  display: inline-block;
+}
+
+.message {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  border: 1px solid transparent;
+  background: rgba(0, 0, 0, 0.2);
+  color: #b0d0ff;
+}
+
+.message.success {
+  background: rgba(0, 200, 100, 0.15);
+  border-color: rgba(0, 255, 150, 0.4);
+  color: #9effcf;
+  text-shadow: 0 0 8px rgba(0, 255, 150, 0.3);
+}
+
+.message.error {
+  background: rgba(255, 50, 50, 0.15);
+  border-color: rgba(255, 80, 80, 0.4);
+  color: #ffb0b0;
+  text-shadow: 0 0 8px rgba(255, 80, 80, 0.3);
+}
+
+.message.info {
+  background: rgba(0, 150, 255, 0.1);
+  border-color: rgba(0, 200, 255, 0.3);
+  color: #aad4ff;
+}
+
+.hint {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(160, 200, 255, 0.5);
+  border-top: 1px solid rgba(100, 200, 255, 0.1);
+  padding-top: 1.2rem;
+  letter-spacing: 0.3px;
+}
+
+.hint strong {
+  color: #9fdbff;
+  font-weight: 600;
+  background: rgba(0, 200, 255, 0.1);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.5rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
