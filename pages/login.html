@@ -1,0 +1,43 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cool login · fake store</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="glow-effect"></div>
+      <h2>welcome back</h2>
+      <p class="subtitle">sign in to your account</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">username</label>
+          <input type="text" id="username" placeholder="e.g. mor_2314" value="mor_2314" required>
+        </div>
+
+        <div class="input-group">
+          <label for="password">password</label>
+          <input type="password" id="password" placeholder="••••••••" value="83r5^_" required>
+        </div>
+
+        <button type="submit" id="loginBtn">
+          <span class="btn-text">log in</span>
+          <span class="btn-loader"></span>
+        </button>
+      </form>
+
+      <div id="message" class="message"></div>
+
+      <div class="hint">
+        <span>🔑 try: <strong>mor_2314</strong> / <strong>83r5^_</strong></span>
+      </div>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>
