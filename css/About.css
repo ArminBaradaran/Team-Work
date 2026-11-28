@@ -1,0 +1,141 @@
+/* ============================================
+   ABOUT PAGE — Paragraph Styling
+   ============================================ */
+
+/* Page wrapper for centering content */
+.about-container,
+main {
+  width: min(820px, calc(100% - 40px));
+  margin: 60px auto 80px;
+  direction: rtl;
+      text-decoration: none;
+    color: inherit;
+}
+
+/* Base paragraph style */
+p {
+  font-family: "Vazirmatn", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 2.1;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: justify;
+  text-justify: inter-word;
+  letter-spacing: 0.2px;
+  margin-bottom: 22px;
+  padding: 18px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+              border-color 0.3s ease, background 0.3s ease;
+}
+
+/* Gradient accent line on the right side */
+p::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  right: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #a78bfa, #22d3ee);
+  opacity: 0.6;
+  transition: opacity 0.3s ease, width 0.3s ease;
+}
+
+/* Hover effect — gentle lift & glow */
+p:hover {
+  transform: translateX(-4px);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(167, 139, 250, 0.35);
+  box-shadow: 0 10px 32px rgba(124, 58, 237, 0.3);
+}
+
+p:hover::before {
+  opacity: 1;
+  width: 4px;
+}
+
+/* First letter drop cap — elegant touch */
+p:first-of-type::first-letter {
+  font-size: 3.2rem;
+  font-weight: 800;
+  float: right;
+  line-height: 1;
+  margin-left: 12px;
+  margin-top: 6px;
+  background: linear-gradient(135deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Emphasized text inside paragraphs */
+p strong,
+p b {
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Highlight / mark */
+p mark {
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.35), rgba(34, 211, 238, 0.35));
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Inline links inside paragraphs */
+p a {
+  color: #22d3ee;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px dashed rgba(34, 211, 238, 0.5);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+p a:hover {
+  color: #a78bfa;
+  border-bottom-color: #a78bfa;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  p {
+    font-size: 0.98rem;
+    line-height: 1.95;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    text-align: right;
+  }
+
+  p:first-of-type::first-letter {
+    font-size: 2.6rem;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  p,
+  p::before,
+  p:first-of-type::first-letter {
+    animation: none;
+    transition: none;
+  }
+  p:hover { transform: none; }
+}
